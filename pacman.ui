@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PacmanWindow</class>
+ <widget class="QMainWindow" name="PacmanWindow">
+  <property name="windowTitle"><string>Pac-Man | Learning Lab</string></property>
+  <property name="minimumSize"><size><width>1200</width><height>840</height></size></property>
+  <property name="styleSheet"><string notr="true">
+   QMainWindow, QWidget#centralwidget { background: #090c15; color: #eef2ff; font-family: "Segoe UI"; }
+   QLabel#eyebrow { color: #39e6c1; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+   QLabel#title { color: #f8fafc; font-size: 30px; font-weight: 800; }
+   QLabel#subtitle, QLabel#muted { color: #8492aa; font-size: 12px; }
+   QFrame#boardCard, QFrame#panelCard { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #151b2a, stop:1 #101522); border: 1px solid #28364d; border-radius: 18px; }
+   QLabel#sectionTitle { color: #f0f5ff; font-size: 16px; font-weight: 700; }
+   QLabel#learningStatusTitle { color: #8eb6ff; font-size: 10px; font-weight: 800; letter-spacing: 1px; padding-top: 5px; }
+   QWidget#settingsPanel { background: #0c111d; border: 1px solid #26354d; border-radius: 12px; }
+   QLabel#learningSettingsTitle, QLabel#rewardSettingsTitle { border-radius: 8px; padding: 6px 8px; font-size: 9px; font-weight: 800; letter-spacing: 1px; }
+   QLabel#learningSettingsTitle { color: #8eb6ff; background: #111d32; border: 1px solid #29446f; }
+   QLabel#rewardSettingsTitle { color: #42e7c2; background: #10251f; border: 1px solid #205447; }
+   QLabel#moveRewardLabel, QLabel#dotRewardLabel, QLabel#dotRewardIncrementLabel, QLabel#lastDotsBonusLabel, QLabel#lastThreePelletBonusLabel, QLabel#moveCloserToPelletRewardLabel, QLabel#moveAwayFromPelletRewardLabel { color: #f5cb70; }
+   QLabel#winRewardLabel { color: #42e7c2; font-weight: 700; }
+   QLabel#collisionRewardLabel, QLabel#moveCloserToGhostRewardLabel, QLabel#moveAwayFromGhostRewardLabel, QLabel#closeGhostRewardLabel, QLabel#closeGhostDistanceLabel, QLabel#ghostDistance5PlusRewardLabel { color: #ff9aab; }
+   QLabel#modeBadge { background: #10251f; color: #39e6c1; border: 1px solid #205447; border-radius: 10px; padding: 8px 12px; font-size: 10px; font-weight: 800; }
+   QLabel#boardStatus { background: #101827; color: #b7c5d9; border: 1px solid #26354d; border-radius: 8px; padding: 8px 10px; font-size: 11px; }
+   QLabel#legendLabel { color: #9eacc2; font-size: 10px; font-weight: 600; }
+   QLabel.metricValue { color: #f8fafc; font-size: 21px; font-weight: 800; }
+   QLabel#winRateValue { color: #39e6c1; font-size: 25px; }
+   QLabel.metricCaption { color: #73829b; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
+   QDoubleSpinBox, QSpinBox { background: #111a2a; border: 1px solid #2a3a55; border-radius: 7px; padding: 1px 5px; color: #e7eefb; min-height: 17px; max-width: 112px; font-size: 9px; selection-background-color: #17b99a; }
+   QDoubleSpinBox:focus, QSpinBox:focus { background: #132335; border: 1px solid #39e6c1; }
+   QDoubleSpinBox::up-button, QSpinBox::up-button, QDoubleSpinBox::down-button, QSpinBox::down-button { background: #1b2a40; border: none; width: 14px; }
+   QDoubleSpinBox::up-button:hover, QSpinBox::up-button:hover, QDoubleSpinBox::down-button:hover, QSpinBox::down-button:hover { background: #25415a; }
+   QCheckBox { color: #c9d2e3; spacing: 8px; font-size: 11px; }
+   QCheckBox::indicator { width: 16px; height: 16px; }
+   QPushButton { background: #1a2435; color: #dce5f4; border: 1px solid #2d3a50; border-radius: 9px; padding: 9px 10px; font-weight: 700; }
+   QPushButton:hover { background: #263650; border-color: #506685; }
+   QPushButton:pressed { background: #121b2a; }
+   QPushButton:disabled { background: #171d29; color: #68758a; border-color: #242d3c; }
+   QPushButton#trainButton { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #ffe081, stop:1 #ffc247); color: #17150f; border: none; }
+   QPushButton#trainButton:hover { background: #ffe99e; }
+   QPushButton#stopButton { color: #ff9aab; }
+   QProgressBar { background: #0c111d; border: 1px solid #253149; border-radius: 5px; height: 9px; }
+   QProgressBar::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #26d7b4, stop:1 #ffd166); border-radius: 4px; }
+   QPlainTextEdit { background: #0c111d; color: #bac8db; border: 1px solid #253149; border-radius: 9px; padding: 8px; font-family: Consolas; font-size: 10px; }
+   QPlainTextEdit#historyLog { max-height: 100px; }
+  </string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="rootLayout">
+    <property name="leftMargin"><number>14</number></property><property name="topMargin"><number>12</number></property>
+    <property name="rightMargin"><number>14</number></property><property name="bottomMargin"><number>12</number></property>
+    <property name="spacing"><number>10</number></property>
+    <item><layout class="QHBoxLayout" name="headerLayout">
+     <item><layout class="QVBoxLayout" name="headerTextLayout">
+      <item><widget class="QLabel" name="eyebrow"><property name="text"><string>REINFORCEMENT LEARNING  /  Q-LEARNING</string></property></widget></item>
+      <item><widget class="QLabel" name="title"><property name="text"><string>Pac-Man Learning Lab</string></property></widget></item>
+      <item><widget class="QLabel" name="subtitle"><property name="text"><string>TRAIN THE POLICY. READ THE METRICS. OUTPLAY THE GHOSTS.</string></property></widget></item>
+     </layout></item>
+     <item><spacer name="headerSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QLabel" name="modeBadge"><property name="text"><string>● READY</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+    </layout></item>
+    <item><layout class="QHBoxLayout" name="contentLayout">
+     <property name="spacing"><number>14</number></property>
+     <item><widget class="QFrame" name="boardCard">
+      <property name="minimumSize"><size><width>560</width><height>520</height></size></property>
+      <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QVBoxLayout" name="boardCardLayout">
+       <property name="leftMargin"><number>20</number></property><property name="topMargin"><number>18</number></property>
+       <property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>18</number></property>
+       <item><layout class="QHBoxLayout" name="boardHeaderLayout">
+        <item><widget class="QLabel" name="sectionTitle"><property name="text"><string>Maze view</string></property></widget></item>
+        <item><spacer name="boardHeaderSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>30</width><height>20</height></size></property></spacer></item>
+        <item><widget class="QLabel" name="legendLabel"><property name="text"><string>● Pac-Man    Blinky (red)    ● Dots</string></property><property name="styleSheet"><string>color: #9aa6bd; font-size: 11px;</string></property></widget></item>
+       </layout></item>
+       <item><widget class="QLabel" name="boardStatus"><property name="text"><string>Ready when you are</string></property><property name="styleSheet"><string>color: #9aa6bd; font-size: 12px;</string></property></widget></item>
+       <item><widget class="QWidget" name="boardHost" native="true">
+        <layout class="QGridLayout" name="boardGrid">
+         <property name="leftMargin"><number>0</number></property><property name="topMargin"><number>6</number></property>
+         <property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property>
+         <property name="horizontalSpacing"><number>5</number></property><property name="verticalSpacing"><number>5</number></property>
+        </layout>
+       </widget></item>
+       <item><widget class="QLabel" name="learningStatusTitle"><property name="text"><string>LEARNING STATUS</string></property></widget></item>
+       <item><widget class="QProgressBar" name="trainingProgress"><property name="value"><number>0</number></property><property name="textVisible"><bool>false</bool></property></widget></item>
+       <item><layout class="QGridLayout" name="metricsLayout">
+        <item row="0" column="0"><widget class="QLabel" name="episodeValue"><property name="text"><string>—</string></property><property name="class" stdset="0"><string>metricValue</string></property></widget></item>
+        <item row="0" column="1"><widget class="QLabel" name="rewardValue"><property name="text"><string>—</string></property><property name="class" stdset="0"><string>metricValue</string></property></widget></item>
+        <item row="0" column="2"><widget class="QLabel" name="epsilonValue"><property name="text"><string>—</string></property><property name="class" stdset="0"><string>metricValue</string></property></widget></item>
+        <item row="0" column="3"><widget class="QLabel" name="statesValue"><property name="text"><string>0</string></property><property name="class" stdset="0"><string>metricValue</string></property></widget></item>
+        <item row="1" column="0"><widget class="QLabel" name="episodeCaption"><property name="text"><string>EPISODE</string></property><property name="class" stdset="0"><string>metricCaption</string></property></widget></item>
+        <item row="1" column="1"><widget class="QLabel" name="rewardCaption"><property name="text"><string>REWARD</string></property><property name="class" stdset="0"><string>metricCaption</string></property></widget></item>
+        <item row="1" column="2"><widget class="QLabel" name="epsilonCaption"><property name="text"><string>EPSILON</string></property><property name="class" stdset="0"><string>metricCaption</string></property></widget></item>
+        <item row="1" column="3"><widget class="QLabel" name="statesCaption"><property name="text"><string>Q STATES</string></property><property name="class" stdset="0"><string>metricCaption</string></property></widget></item>
+        <item row="2" column="0" colspan="4"><widget class="QLabel" name="winRateValue"><property name="text"><string>—</string></property><property name="class" stdset="0"><string>metricValue</string></property></widget></item>
+        <item row="3" column="0" colspan="4"><widget class="QLabel" name="winRateCaption"><property name="text"><string>TRAINING WIN RATE · LAST 100 EPISODES</string></property><property name="class" stdset="0"><string>metricCaption</string></property></widget></item>
+       </layout></item>
+       <item><spacer name="boardBottomSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer></item>
+      </layout>
+     </widget></item>
+     <item><widget class="QFrame" name="panelCard">
+      <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QVBoxLayout" name="panelLayout">
+       <property name="leftMargin"><number>14</number></property><property name="topMargin"><number>12</number></property>
+       <property name="rightMargin"><number>14</number></property><property name="bottomMargin"><number>12</number></property>
+       <property name="spacing"><number>5</number></property>
+       <item><widget class="QLabel" name="sectionTitle_2"><property name="text"><string>Learning controls</string></property></widget></item>
+       <item><widget class="QLabel" name="muted"><property name="text"><string>Tune settings, then train.</string></property></widget></item>
+       <item><widget class="QWidget" name="settingsPanel">
+        <layout class="QGridLayout" name="settingsGrid">
+        <property name="leftMargin"><number>10</number></property><property name="topMargin"><number>9</number></property>
+        <property name="rightMargin"><number>10</number></property><property name="bottomMargin"><number>9</number></property>
+        <property name="horizontalSpacing"><number>6</number></property><property name="verticalSpacing"><number>2</number></property>
+        <item row="0" column="0" colspan="2"><widget class="QLabel" name="learningSettingsTitle"><property name="text"><string>LEARNING ENGINE · Q-LEARNING</string></property></widget></item>
+        <item row="1" column="0"><widget class="QLabel" name="episodesLabel"><property name="text"><string>Episodes</string></property></widget></item>
+        <item row="1" column="1"><widget class="QSpinBox" name="episodesInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="minimum"><number>1</number></property><property name="maximum"><number>100000</number></property><property name="value"><number>200</number></property></widget></item>
+        <item row="2" column="0"><widget class="QLabel" name="alphaLabel"><property name="text"><string>Learn rate</string></property></widget></item>
+        <item row="2" column="1"><widget class="QDoubleSpinBox" name="alphaInput"><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.050000000000000</double></property><property name="maximum"><double>1.000000000000000</double></property><property name="value"><double>0.100000000000000</double></property></widget></item>
+        <item row="3" column="0"><widget class="QLabel" name="gammaLabel"><property name="text"><string>Discount γ</string></property></widget></item>
+        <item row="3" column="1"><widget class="QDoubleSpinBox" name="gammaInput"><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.050000000000000</double></property><property name="maximum"><double>1.000000000000000</double></property><property name="value"><double>0.900000000000000</double></property></widget></item>
+        <item row="4" column="0"><widget class="QLabel" name="epsilonLabel"><property name="text"><string>Explore ε</string></property></widget></item>
+        <item row="4" column="1"><widget class="QDoubleSpinBox" name="epsilonInput"><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.050000000000000</double></property><property name="maximum"><double>1.000000000000000</double></property><property name="value"><double>1.000000000000000</double></property></widget></item>
+        <item row="5" column="0"><widget class="QLabel" name="decayLabel"><property name="text"><string>ε decay</string></property></widget></item>
+        <item row="5" column="1"><widget class="QDoubleSpinBox" name="decayInput"><property name="decimals"><number>5</number></property><property name="singleStep"><double>0.000100000000000</double></property><property name="minimum"><double>0.900000000000000</double></property><property name="maximum"><double>1.000000000000000</double></property><property name="value"><double>0.999500000000000</double></property></widget></item>
+        <item row="6" column="0"><widget class="QLabel" name="maxMovesLabel"><property name="text"><string>Move / ep.</string></property></widget></item>
+        <item row="6" column="1"><widget class="QSpinBox" name="maxMovesInput"><property name="minimum"><number>1</number></property><property name="maximum"><number>100000</number></property><property name="value"><number>500</number></property></widget></item>
+        <item row="7" column="0"><widget class="QLabel" name="minEpsilonLabel"><property name="text"><string>Min ε</string></property></widget></item>
+        <item row="7" column="1"><widget class="QDoubleSpinBox" name="minEpsilonInput"><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.010000000000000</double></property><property name="maximum"><double>1.000000000000000</double></property><property name="value"><double>0.050000000000000</double></property></widget></item>
+        <item row="8" column="0" colspan="2"><widget class="QCheckBox" name="infiniteInput"><property name="text"><string>Train until stopped</string></property></widget></item>
+        <item row="9" column="0"><widget class="QLabel" name="speedLabel"><property name="text"><string>Speed</string></property><property name="toolTip"><string>Moves per second; 0 means maximum speed.</string></property></widget></item>
+        <item row="9" column="1"><widget class="QSpinBox" name="speedInput"><property name="minimum"><number>0</number></property><property name="maximum"><number>1000000000</number></property><property name="value"><number>6</number></property></widget></item>
+        <item row="0" column="2" colspan="2"><widget class="QLabel" name="rewardSettingsTitle"><property name="text"><string>REWARD POLICY · PELLETS + GHOST DANGER</string></property></widget></item>
+        <item row="1" column="2"><widget class="QLabel" name="moveRewardLabel"><property name="text"><string>Movement step</string></property></widget></item>
+        <item row="1" column="3"><widget class="QDoubleSpinBox" name="moveRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.100000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>-0.100000000000000</double></property></widget></item>
+        <item row="2" column="2"><widget class="QLabel" name="dotRewardLabel"><property name="text"><string>First pellet</string></property></widget></item>
+        <item row="2" column="3"><widget class="QDoubleSpinBox" name="dotRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.100000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>10.000000000000000</double></property></widget></item>
+        <item row="3" column="2"><widget class="QLabel" name="dotRewardIncrementLabel"><property name="text"><string>Each pellet adds</string></property></widget></item>
+        <item row="3" column="3"><widget class="QDoubleSpinBox" name="dotRewardIncrementInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.100000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>0.000000000000000</double></property></widget></item>
+        <item row="4" column="2"><widget class="QLabel" name="lastDotsBonusLabel"><property name="text"><string>Pellet reward cap</string></property></widget></item>
+        <item row="4" column="3"><widget class="QDoubleSpinBox" name="lastDotsBonusInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.100000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>10.000000000000000</double></property></widget></item>
+        <item row="5" column="2"><widget class="QLabel" name="lastThreePelletBonusLabel"><property name="text"><string>Extra for last 3 pellets</string></property><property name="toolTip"><string>Added for each pellet collected when three or fewer remain.</string></property></widget></item>
+        <item row="5" column="3"><widget class="QDoubleSpinBox" name="lastThreePelletBonusInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>1.000000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>50.000000000000000</double></property></widget></item>
+        <item row="6" column="2"><widget class="QLabel" name="moveCloserToPelletRewardLabel"><property name="text"><string>Closer to pellet</string></property></widget></item>
+        <item row="6" column="3"><widget class="QDoubleSpinBox" name="moveCloserToPelletRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>0.200000000000000</double></property></widget></item>
+        <item row="7" column="2"><widget class="QLabel" name="moveAwayFromPelletRewardLabel"><property name="text"><string>Farther from pellet</string></property></widget></item>
+        <item row="7" column="3"><widget class="QDoubleSpinBox" name="moveAwayFromPelletRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>-0.200000000000000</double></property></widget></item>
+        <item row="8" column="2"><widget class="QLabel" name="moveCloserToGhostRewardLabel"><property name="text"><string>Ghost at 1 cell</string></property><property name="toolTip"><string>BFS distance to the nearest dangerous ghost.</string></property></widget></item>
+        <item row="8" column="3"><widget class="QDoubleSpinBox" name="moveCloserToGhostRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>-5.000000000000000</double></property></widget></item>
+        <item row="9" column="2"><widget class="QLabel" name="moveAwayFromGhostRewardLabel"><property name="text"><string>Ghost at 2 cells</string></property></widget></item>
+        <item row="9" column="3"><widget class="QDoubleSpinBox" name="moveAwayFromGhostRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>-2.000000000000000</double></property></widget></item>
+        <item row="10" column="2"><widget class="QLabel" name="closeGhostRewardLabel"><property name="text"><string>Ghost at 3 cells</string></property></widget></item>
+        <item row="10" column="3"><widget class="QDoubleSpinBox" name="closeGhostRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.100000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>-0.500000000000000</double></property></widget></item>
+        <item row="11" column="2"><widget class="QLabel" name="closeGhostDistanceLabel"><property name="text"><string>Ghost at 4 cells</string></property></widget></item>
+        <item row="11" column="3"><widget class="QDoubleSpinBox" name="closeGhostDistanceInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="minimum"><double>-1000000</double></property><property name="maximum"><double>1000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>0</double></property></widget></item>
+        <item row="12" column="2"><widget class="QLabel" name="ghostDistance5PlusRewardLabel"><property name="text"><string>Ghost at 5+ cells</string></property></widget></item>
+        <item row="12" column="3"><widget class="QDoubleSpinBox" name="ghostDistance5PlusRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>0.000000000000000</double></property></widget></item>
+        <item row="13" column="2"><widget class="QLabel" name="collisionRewardLabel"><property name="text"><string>Caught by ghost</string></property></widget></item>
+        <item row="13" column="3"><widget class="QDoubleSpinBox" name="collisionRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.100000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>-100.000000000000000</double></property></widget></item>
+        <item row="14" column="2"><widget class="QLabel" name="winRewardLabel"><property name="text"><string>Collect all / win</string></property></widget></item>
+        <item row="14" column="3"><widget class="QDoubleSpinBox" name="winRewardInput"><property name="maximumSize"><size><width>112</width><height>16777215</height></size></property><property name="decimals"><number>3</number></property><property name="singleStep"><double>0.100000000000000</double></property><property name="minimum"><double>-1000000.000000000000000</double></property><property name="maximum"><double>1000000.000000000000000</double></property><property name="value"><double>100.000000000000000</double></property></widget></item>
+         </layout>
+        </widget></item>
+       <item><layout class="QHBoxLayout" name="buttonLayout">
+        <item><widget class="QPushButton" name="trainButton"><property name="text"><string>Start training</string></property></widget></item>
+        <item><widget class="QPushButton" name="pauseButton"><property name="text"><string>Pause</string></property><property name="enabled"><bool>false</bool></property></widget></item>
+        <item><widget class="QPushButton" name="stopButton"><property name="text"><string>Stop</string></property><property name="enabled"><bool>false</bool></property></widget></item>
+       </layout></item>
+       <item><layout class="QGridLayout" name="policyButtonLayout">
+        <property name="horizontalSpacing"><number>6</number></property>
+        <property name="verticalSpacing"><number>5</number></property>
+        <item row="0" column="0"><widget class="QPushButton" name="policyButton"><property name="text"><string>Run learned policy</string></property><property name="enabled"><bool>false</bool></property></widget></item>
+        <item row="0" column="1"><widget class="QPushButton" name="evaluatePolicyButton"><property name="text"><string>Evaluate 100 games</string></property><property name="enabled"><bool>false</bool></property></widget></item>
+        <item row="1" column="0" colspan="2"><widget class="QPushButton" name="resetButton"><property name="text"><string>Reset learning</string></property><property name="toolTip"><string>Clear the current Q-table and training history. Saved checkpoint files are kept.</string></property></widget></item>
+       </layout></item>
+       <item><layout class="QHBoxLayout" name="checkpointButtonLayout">
+        <item><widget class="QPushButton" name="saveCheckpointButton"><property name="text"><string>Save checkpoint</string></property><property name="enabled"><bool>false</bool></property></widget></item>
+        <item><widget class="QPushButton" name="loadCheckpointButton"><property name="text"><string>Load checkpoint</string></property></widget></item>
+       </layout></item>
+       <item><widget class="QPlainTextEdit" name="historyLog"><property name="readOnly"><bool>true</bool></property><property name="maximumBlockCount"><number>80</number></property><property name="placeholderText"><string>Episode rewards and training updates will appear here.</string></property></widget></item>
+      </layout>
+     </widget></item>
+    </layout></item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/><connections/>
+</ui>
